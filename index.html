@@ -30,9 +30,9 @@
     .world {
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 28px 16px 36px;
+      padding: max(28px, calc(50vh - 380px)) 16px 36px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(198, 161, 90, 0.08), transparent 46%),
         linear-gradient(180deg, #16100c 0%, #100c09 55%, #0c0907 100%);
@@ -357,7 +357,7 @@
           tone: "tapia",
           kicker: "Venezuela",
           title: typed || "Tapia",
-          html: "<p>Esta Navidad huele a hallaca, a gaita y a diciembre allá.</p><p>Que te alcance un poco de esa casa, estés donde estés.</p>"
+          html: "<p>Esta Navidad me devuelve a un diciembre que no se parece a ningún otro: calor en la acera, hoja de plátano en la cocina y una gaita colándose por alguna ventana abierta.</p><p>Extraño las hallacas armadas de madrugada, el olor a asado, la mesa que se iba llenando de gente que llegaba sin avisar. Allá la fiesta no pide nieve. Pide casa.</p><p>Que donde estés te alcance un poco de eso. Un plato, una canción, alguien que diga tu apellido como se dice en casa. Feliz Navidad.</p>"
         };
       }
       if (key === "wilmer") {
@@ -365,7 +365,7 @@
           tone: "grove",
           kicker: "FoundationVNE",
           title: "Wilmer",
-          html: "<p>Feliz Navidad desde FoundationVNE.</p><p>Que este año siga creciendo lo que están construyendo. Se nota el cuidado.</p>"
+          html: "<p>Feliz Navidad, Wilmer, y que FoundationVNE descanse esta noche sin apagarse.</p><p>Se nota cuando algo se construye con cuidado: no es el ruido, es lo que queda de pie cuando el ruido se va. Ese proyecto tiene de eso. Orgullo verlo crecer, y más orgullo que sigas ahí cuando el año se pone pesado.</p><p>Tómate la cena. El trabajo va a seguir en enero, y va a estar mejor si tú también.</p>"
         };
       }
       if (key === "valeria") {
@@ -373,7 +373,7 @@
           tone: "study",
           kicker: "Solórzano",
           title: "Valeria",
-          html: "<p>Relájate un poco esta Navidad.</p><p><em>Ponte a estudiar, mocosa.</em></p><p>En serio: descansa y vuelve con más fuerza.</p>"
+          html: "<p>Valeria, esta carta es para que sueltes los hombros. Diciembre no es un parcial.</p><p><em>Ponte a estudiar, mocosa.</em> Eso lo dejo escrito porque si no, no sería yo. Pero en serio: cierra el cuaderno un rato, come algo que no sea al paso y duerme como si el calendario no existiera.</p><p>Enero te va a encontrar igual de capaz, solo que menos cansada. Feliz Navidad.</p>"
         };
       }
       if (key === "stefany") {
@@ -381,7 +381,7 @@
           tone: "rose",
           kicker: "Con cariño",
           title: "Stefany",
-          html: "<p>Algo más dulce, porque fuiste mi ex y aun así te deseo lo mejor.</p><p>Una Navidad en paz, y todo lo bueno que mereces.</p>"
+          html: "<p>Stefany. Fuiste mi ex, y aun así esta noche prefiero la parte dulce: la que no pide explicación ni cierre.</p><p>Te deseo una Navidad liviana. De las que no se miden, de las que huelen a algo rico y se quedan quietas. Que te rías con quien esté a tu lado y que nadie te cobre el año que ya pasó.</p><p>Te recuerdo con cariño, sin reclamo. Que te vaya bien. De verdad.</p>"
         };
       }
       if (key === "guilbaud") {
@@ -389,7 +389,7 @@
           tone: "ink",
           kicker: "De amigo",
           title: "Guilbaud",
-          html: "<p>Un saludo sobrio. Que la noche te encuentre bien, en paz y con los tuyos.</p>"
+          html: "<p>Guilbaud, esto va sin adorno. Eres mi amigo, y a los amigos no hace falta hablarles en verso.</p><p>Que la noche te encuentre bien: sano, en paz, con la gente que de verdad cuenta y sin una deuda rara encima de la mesa. Si el año fue largo, que esta cena lo acorte.</p><p>Felices fiestas. Aquí sigo.</p>"
         };
       }
       if (key === "carlos") {
@@ -397,7 +397,7 @@
           tone: "ink",
           kicker: "Nieto",
           title: "Carlos",
-          html: "<p>El papá de todos. Sobrio, como corresponde: una Navidad tranquila y de buenas noticias.</p>"
+          html: "<p>Carlos. El papá de todos, así que el saludo va derecho, sin broma de más.</p><p>Que esta Navidad le dé a la casa una noche tranquila: buena comida, buenas noticias y la sensación de que la familia está, aunque sea un rato, en el mismo lugar. Eso ya es bastante.</p><p>Felices fiestas, con respeto.</p>"
         };
       }
       if (key === "guillermo" || key === "isaias") {
@@ -405,7 +405,7 @@
           tone: "ink",
           kicker: "Hermano de Rebe",
           title: who,
-          html: "<p>Un saludo sobrio. Paz, salud y una mesa quieta. Felices fiestas.</p>"
+          html: "<p>" + who + ". Hermano de Rebe, y por eso el tono se queda sobrio: la misma casa, el mismo cuidado.</p><p>Te deseo una Navidad sin estridencia. Paz, salud, y una mesa donde se pueda hablar sin apuro. Que el año que entra les trate bien a los dos, y a los que se sientan con ustedes.</p><p>Felices fiestas.</p>"
         };
       }
       if (key === "rebe") {
@@ -413,7 +413,7 @@
           tone: "warm",
           kicker: "Para Rebe",
           title: "Rebe",
-          html: "<p>Que te vaya súper bien.</p><p>Van 2 de 5 años, y ojalá los que siguen sean todavía mejores.</p>"
+          html: "<p>Rebe, esta va dedicada. No es un saludo de paso.</p><p>Van 2 de 5 años. Ya cargaste dos, que no es poco: los primeros suelen ser los que enseñan el peso. Quedan tres, y ojalá se sientan más claros, más tuyos, menos cuesta arriba. Que te vaya súper bien en lo que falta, no solo en diciembre.</p><p>Si en algún momento el tramo se pone raro, acuérdate de que ya sabes caminarlo. Feliz Navidad.</p>"
         };
       }
       if (key === "karly") {
@@ -421,7 +421,7 @@
           tone: "grove",
           kicker: "Suerte",
           title: "Karly",
-          html: "<p>Te deseo mucha suerte.</p><p>Y que no te metas al Artes y Oficios.</p>"
+          html: "<p>Karly, te deseo suerte de la buena: la que aparece cuando uno elige con calma y no cuando uno se apura por encajar.</p><p>Y que no te metas al Artes y Oficios. Lo digo en serio y con cariño, no de regaño. Hay caminos que se ven bonitos de lejos y después se quedan con tus tardes. Ese no te hace falta.</p><p>Que el año nuevo te deje en un lugar donde sí quieras despertarte. Feliz Navidad.</p>"
         };
       }
       if (key === "lucas") {
@@ -429,7 +429,7 @@
           tone: "study",
           kicker: "Nieto",
           title: "Lucas",
-          html: "<p>Me sorprende que veas esto, pero felices fiestas peque.</p>"
+          html: "<p>Lucas. Me sorprende que veas esto, de verdad. No contaba con tus ojos en esta carta.</p><p>Ya que llegaste: felices fiestas, peque. Que estos días te sepan a vacación de las de antes, sin tarea escondida y con permiso de quedarte despierto un rato más. Nada grande. Solo que estés bien.</p><p>Un abrazo, y no le cuentes a todo el mundo que te escribí así.</p>"
         };
       }
       if (key === "valencia") {
@@ -437,7 +437,7 @@
           tone: "ink",
           kicker: "Valencia",
           title: "Valencia",
-          html: "<p>La entiendo un poco, y sé por qué no me quiero, pero no soy tan mala persona. Date el tiempo de conocer a los demás. Y así.</p>"
+          html: "<p>Valencia. La entiendo un poco. No todo, y no hace falta fingir que sí.</p><p>Sé por qué no me quiere, y aun así quiero dejar esto dicho con calma: no soy tan mala persona. Hay una versión mía que no cupo en lo que pasó, y está bien que ella no tenga que cargarla. Date el tiempo de conocer a los demás. Sin prisa, sin compararme, sin cerrar la puerta por si acaso.</p><p>Y así. Feliz Navidad.</p>"
         };
       }
       if (key === "torres") {
@@ -445,15 +445,49 @@
           tone: "marble",
           kicker: "Torres",
           title: "Merry Christmas",
-          html: "<p>Fin.</p>",
+          html: "<p>Bajo este arco, la inscripción cabe en dos líneas. No hace falta más mármol.</p><p>Fin.</p>",
           frieze: "MERRY · CHRISTMAS · FIN"
         };
       }
+      return randomLetter(typed || "Hola");
+    }
+
+    function esc(value) {
+      var amp = String.fromCharCode(38);
+      var lt = String.fromCharCode(60);
+      var gt = String.fromCharCode(62);
+      var dq = String.fromCharCode(34);
+      var sq = String.fromCharCode(39);
+      return String(value || "").split("").map(function (ch) {
+        if (ch === amp) return amp + "amp;";
+        if (ch === lt) return amp + "lt;";
+        if (ch === gt) return amp + "gt;";
+        if (ch === dq) return amp + "quot;";
+        if (ch === sq) return amp + "#39;";
+        return ch;
+      }).join("");
+    }
+
+    function randomLetter(typed) {
+      var safe = esc(typed);
+      var pool = [
+        "<p>" + safe + ", que esta noche te siente a una mesa donde no tengas que explicar quién eres.</p><p>Que haya un plato de más, una luz baja y alguien que se quede cuando los demás ya se fueron. La Navidad buena casi nunca es la más ruidosa.</p><p>Feliz Navidad.</p>",
+        "<p>Para " + safe + ": ojalá diciembre te devuelva un rato que el año te quitó. Un sueño largo, una llamada que sí contestas, una calle que reconoces.</p><p>No te pido un propósito. Te deseo calor, y que el 1 de enero te encuentre más liviano que hoy.</p>",
+        "<p>" + safe + ", si este año fue de mudanza, de espera o de empezar de nuevo, que la cena no te pida un discurso.</p><p>Basta con estar. Con brindar despacio. Con dejar que la noche haga lo suyo sin cobrarla después.</p><p>Felices fiestas.</p>",
+        "<p>Hola, " + safe + ". Te escribo como se escribe una tarjeta que sí se abre: sin plantilla y sin prisa.</p><p>Que tu casa huela a algo rico, que la gente que quieres llegue a tiempo y que, si falta alguien, el sitio en la mesa no se sienta vacío sino guardado.</p>",
+        "<p>" + safe + ", que la Navidad te alcance donde estés, aunque no sea la ciudad de siempre.</p><p>Hay fiestas que se arman con poco: un vaso, una canción vieja, una ventana. Si este año toca así, que igual se sienta tuya.</p><p>Feliz Navidad.</p>",
+        "<p>Para el apellido " + safe + ", un deseo concreto: salud en la casa, dinero que alcance sin humillar, y una noche en la que nadie discuta por deporte.</p><p>Lo demás, si llega, es regalo. Felices fiestas.</p>",
+        "<p>" + safe + ", que cierres el año sin la deuda de haber sido perfecto.</p><p>Hiciste lo que pudiste. Esta noche no es para revisarlo. Es para sentarte, mirar a los tuyos y dejar que el brindis sea corto y de verdad.</p>",
+        "<p>Que a " + safe + " le toque una Navidad de las quietas. Las que no salen en fotos y después se recuerdan mejor.</p><p>Un abrazo, pan en la mesa, y permiso para no contestar mensajes hasta mañana. Feliz Navidad.</p>"
+      ];
+      var n = 0;
+      var seed = norm(typed) || "navidad";
+      for (var i = 0; i < seed.length; i++) n = (n * 33 + seed.charCodeAt(i)) >>> 0;
       return {
         tone: "gold",
         kicker: "Navidad",
-        title: typed || "Hola",
-        html: "<p>Que esta noche te deje quietud y algo bueno que contar. Feliz Navidad.</p>"
+        title: typed,
+        html: pool[n % pool.length]
       };
     }
 
