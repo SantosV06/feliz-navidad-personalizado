@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a227;
+      --deep-red: #8b1e3f;
+      --cream: #f8f1e3;
+      --dark: #1a120b;
+      --green: #1e4d2b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(160deg, #1a120b 0%, #2c1e12 40%, #1a120b 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(201,162,39,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(139,30,63,0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .arch {
+      position: relative;
+      background: rgba(26,18,11,0.85);
+      border: 3px solid var(--gold);
+      border-radius: 200px 200px 20px 20px;
+      padding: 3rem 2.5rem 2.5rem;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 40px rgba(201,162,39,0.1);
+      z-index: 1;
+    }
+    .arch::before, .arch::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      width: 40px;
+      height: 80px;
+      border: 3px solid var(--gold);
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+    .arch::before { left: 30px; }
+    .arch::after { right: 30px; }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(201,162,39,0.4);
+    }
+    .subtitle {
+      font-style: italic;
+      color: #d4c5a9;
+      margin-bottom: 2rem;
+      font-size: 1.15rem;
+    }
+    input, select, button {
+      font-family: inherit;
+      font-size: 1.1rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      background: rgba(248,241,227,0.08);
+      color: var(--cream);
+      width: 100%;
+      max-width: 320px;
+      margin: 0.5rem auto;
+      display: block;
+    }
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(201,162,39,0.3);
+    }
+    button {
+      background: linear-gradient(135deg, var(--deep-red), #6b152e);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 1rem;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(139,30,63,0.4);
+    }
+    #message {
+      margin-top: 2rem;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .options { margin-top: 1rem; display: none; }
+    .options button {
+      max-width: 180px;
+      margin: 0.4rem;
+      display: inline-block;
+      width: auto;
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+    }
+    .options button:hover { background: rgba(201,162,39,0.15); }
+    .snowflake {
+      position: fixed;
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      animation: fall linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    .flag-accent {
+      display: inline-block;
+      width: 18px;
+      height: 12px;
+      background: linear-gradient(to bottom, #ffcc00 33%, #0033a0 33% 66%, #cf142b 66%);
+      margin: 0 4px;
+      vertical-align: middle;
+      border-radius: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="arch">
+    <h1>✦ Feliz Navidad ✦</h1>
+    <p class="subtitle">Un saludo personalizado, con un toque de arquitectura renacentista</p>
+    
+    <div id="input-section">
+      <label for="apellido">Escribe tu apellido</label>
+      <input type="text" id="apellido" placeholder="Ej: Tapia, Solórzano, Nieto..." autocomplete="off">
+      <button onclick="checkApellido()">Continuar</button>
+    </div>
+
+    <div id="options-section" class="options"></div>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function normalize(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function createSnow() {
+      for (let i = 0; i < 25; i++) {
+        const s = document.createElement('div');
+        s.className = 'snowflake';
+        s.innerHTML = '❄';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        s.style.animationDelay = Math.random() * 5 + 's';
+        s.style.opacity = Math.random() * 0.6 + 0.3;
+        document.body.appendChild(s);
+      }
+    }
+    createSnow();
+
+    function checkApellido() {
+      const input = document.getElementById('apellido').value;
+      const ap = normalize(input);
+      const optionsDiv = document.getElementById('options-section');
+      const msg = document.getElementById('message');
+      optionsDiv.innerHTML = '';
+      optionsDiv.style.display = 'none';
+      msg.style.display = 'none';
+
+      if (!ap) return;
+
+      if (ap.includes('tapia')) {
+        showMessage(`<span class="flag-accent"></span> <strong>${input}</strong>, esta Navidad me lleva de vuelta a Venezuela.<br><br>
+        Extraño las hallacas, el olor a asado, las gaitas sonando en diciembre y esa alegría que solo se siente allá. 
+        Que esta Navidad te traiga un poquito de ese hogar, donde quiera que estés. Feliz Navidad. <span class="flag-accent"></span>`);
+      }
+      else if (ap.includes('solorzano')) {
+        showOptions(['Stefany', 'Valeria', 'Wilmer'], (name) => {
+          if (normalize(name) === 'wilmer') {
+            showMessage(`Wilmer, feliz Navidad desde FoundationVNE.<br><br>
+            Que este año siga creciendo ese proyecto que tanto significa. Orgullo de ver cómo se construye algo bueno. ¡Felices fiestas!`);
+          } else if (normalize(name) === 'valeria') {
+            showMessage(`Valeria, relájate un poco esta Navidad… <em>ponte a estudiar mocosa</em>.<br><br>
+            Pero en serio, que descanses, disfrutes y vuelvas con más fuerza. Feliz Navidad.`);
+          } else if (normalize(name) === 'stefany') {
+            showMessage(`Stefany, mi ex… pero con todo el cariño del mundo.<br><br>
+            Te deseo una Navidad dulce, llena de paz y de todo lo bueno que mereces. Siempre te recordaré con ternura. Feliz Navidad.`);
+          }
+        });
+      }
+      else if (ap.includes('guilbaud')) {
+        showMessage(`Guilbaud, amigo.<br><br>
+        Un saludo sobrio y sincero: que esta Navidad te encuentre bien, en paz y rodeado de lo que importa. Felices fiestas.`);
+      }
+      else if (ap.includes('nieto')) {
+        showOptions(['Carlos', 'Guillermo', 'Isaías', 'Rebe', 'Karly', 'Lucas'], (name) => {
+          const n = normalize(name);
+          if (n === 'carlos' || n === 'guillermo' || n === 'isaias') {
+            showMessage(`${name}, un saludo sobrio y de respeto.<br><br>
+            Hermanos de Rebe (o el papá de todos), que esta Navidad sea tranquila y llena de buenas noticias. Felices fiestas.`);
+          } else if (n === 'rebe') {
+            showMessage(`Rebe, una dedicación especial.<br><br>
+            Que te vaya súper bien. Van 2 de 5 años… y ojalá los que vienen sean aún mejores. Te deseo lo mejor siempre. Feliz Navidad.`);
+          } else if (n === 'karly') {
+            showMessage(`Karly, te deseo mucha suerte.<br><br>
+            Y por favor, que no te metas al Artes y Oficios. Feliz Navidad y que el año nuevo te traiga lo mejor.`);
+          } else if (n === 'lucas') {
+            showMessage(`Lucas… me sorprende que veas esto, pero felices fiestas peque.<br><br>
+            Que disfrutes estas fechas. Un abrazo.`);
+          }
+        });
+      }
+      else if (ap.includes('valencia')) {
+        showMessage(`Valencia:<br><br>
+        La entiendo un poco, y sé por qué no me quiero, pero no soy tan mala persona. Date el tiempo de conocer a los demás. Y así.<br><br>
+        Feliz Navidad.`);
+      }
+      else if (ap.includes('torres')) {
+        showMessage(`Torres,<br><br>
+        <strong>Merry Christmas.</strong><br><br>
+        Fin. Con un toque de arquitectura renacentista, como este saludo. Que la Navidad te traiga armonía y belleza. ✦`);
+      }
+      else {
+        showMessage(`Hola ${input || 'amigo/a'},<br><br>
+        Que esta Navidad te traiga paz, alegría y todo lo bueno. Un saludo desde el corazón. ¡Feliz Navidad! ✦`);
+      }
+    }
+
+    function showOptions(names, callback) {
+      const div = document.getElementById('options-section');
+      div.style.display = 'block';
+      div.innerHTML = '<p style="margin-bottom:0.8rem; color:#d4c5a9;">Elige tu nombre:</p>';
+      names.forEach(name => {
+        const btn = document.createElement('button');
+        btn.textContent = name;
+        btn.onclick = () => callback(name);
+        div.appendChild(btn);
+      });
+    }
+
+    function showMessage(html) {
+      const msg = document.getElementById('message');
+      msg.innerHTML = html;
+      msg.style.display = 'block';
+      document.getElementById('input-section').style.display = 'none';
+      document.getElementById('options-section').style.display = 'none';
+    }
+
+    document.getElementById('apellido').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkApellido();
+    });
+  </script>
+</body>
+</html>
