@@ -2,280 +2,612 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feliz Navidad 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Navidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #c9a227;
-      --deep-red: #8b1e3f;
-      --cream: #f8f1e3;
-      --dark: #1a120b;
-      --green: #1e4d2b;
+      --ink: #100c09;
+      --stone: #2a2018;
+      --stone-2: #3d2e23;
+      --line: #c6a15a;
+      --line-dim: rgba(198, 161, 90, 0.45);
+      --cream: #f4ead7;
+      --muted: #cbbba3;
+      --accent: #c6a15a;
+      --danger: #e7c7b4;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      font-family: 'Cormorant Garamond', serif;
-      background: linear-gradient(160deg, #1a120b 0%, #2c1e12 40%, #1a120b 100%);
+      font-family: "Cormorant Garamond", Palatino, "Palatino Linotype", serif;
       color: var(--cream);
+      background: var(--ink);
+      min-height: 100vh;
+    }
+    .world {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
-      position: relative;
-      overflow-x: hidden;
+      padding: 28px 16px 36px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(198, 161, 90, 0.08), transparent 46%),
+        linear-gradient(180deg, #16100c 0%, #100c09 55%, #0c0907 100%);
     }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: 
-        radial-gradient(circle at 20% 30%, rgba(201,162,39,0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(139,30,63,0.1) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .arch {
-      position: relative;
-      background: rgba(26,18,11,0.85);
-      border: 3px solid var(--gold);
-      border-radius: 200px 200px 20px 20px;
-      padding: 3rem 2.5rem 2.5rem;
-      max-width: 680px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 40px rgba(201,162,39,0.1);
-      z-index: 1;
-    }
-    .arch::before, .arch::after {
-      content: '';
-      position: absolute;
-      top: -20px;
-      width: 40px;
-      height: 80px;
-      border: 3px solid var(--gold);
-      border-bottom: none;
-      border-radius: 20px 20px 0 0;
-    }
-    .arch::before { left: 30px; }
-    .arch::after { right: 30px; }
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 2.4rem;
-      color: var(--gold);
-      letter-spacing: 2px;
-      margin-bottom: 0.5rem;
-      text-shadow: 0 2px 10px rgba(201,162,39,0.4);
-    }
-    .subtitle {
-      font-style: italic;
-      color: #d4c5a9;
-      margin-bottom: 2rem;
-      font-size: 1.15rem;
-    }
-    input, select, button {
-      font-family: inherit;
-      font-size: 1.1rem;
-      padding: 0.8rem 1.2rem;
-      border-radius: 8px;
-      border: 1.5px solid var(--gold);
-      background: rgba(248,241,227,0.08);
-      color: var(--cream);
-      width: 100%;
-      max-width: 320px;
-      margin: 0.5rem auto;
+    .loggia { width: min(680px, 100%); }
+    .tympanum {
+      width: min(420px, 78%);
+      margin: 0 auto -1px;
       display: block;
     }
-    input:focus, select:focus {
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(201,162,39,0.3);
+    .entablature {
+      border: 1px solid var(--line-dim);
+      border-bottom: none;
+      background: linear-gradient(#3a2c22, #241910);
+      text-align: center;
+      padding: 10px 12px 12px;
+    }
+    .frieze {
+      font-family: Cinzel, Palatino, serif;
+      font-size: 11px;
+      letter-spacing: 0.38em;
+      color: var(--line);
+      margin: 0;
+    }
+    .bay {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 42px;
+      align-items: stretch;
+    }
+    .column {
+      background:
+        repeating-linear-gradient(90deg, #4d3b2d 0 3px, #241910 3px 8px);
+      box-shadow: inset 0 0 0 1px var(--line-dim);
+      position: relative;
+    }
+    .column::before, .column::after {
+      content: "";
+      position: absolute;
+      left: -5px;
+      right: -5px;
+      height: 12px;
+      background: linear-gradient(#6a5342, #2c2118);
+      border: 1px solid var(--line-dim);
+    }
+    .column::before { top: 0; }
+    .column::after { bottom: 0; }
+    .arch {
+      background:
+        linear-gradient(180deg, rgba(198, 161, 90, 0.16), transparent 42px),
+        var(--stone);
+      border: 1px solid var(--line-dim);
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      padding: 28px 28px 22px;
+      box-shadow: inset 0 0 0 1px rgba(244, 234, 215, 0.04);
+      min-width: 0;
+    }
+    .arch[data-tone="tapia"] { --accent: #e2b340; }
+    .arch[data-tone="rose"] { --accent: #d39aa3; }
+    .arch[data-tone="study"] { --accent: #e0c09a; }
+    .arch[data-tone="grove"] { --accent: #8eae86; }
+    .arch[data-tone="ink"] { --accent: #c3b6a4; }
+    .arch[data-tone="warm"] { --accent: #e4c78a; }
+    .arch[data-tone="marble"] { --accent: #f3eadc; }
+    h1 {
+      font-family: Cinzel, Palatino, serif;
+      font-weight: 500;
+      font-size: clamp(1.7rem, 6vw, 2.45rem);
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin: 0 0 8px;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+    .lede {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 0 0 22px;
+    }
+    label {
+      display: block;
+      font-family: Cinzel, Palatino, serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      font: inherit;
+      font-size: 1.2rem;
+      color: var(--cream);
+      background: rgba(16, 12, 9, 0.45);
+      border: 1px solid var(--line-dim);
+      border-radius: 8px;
+      padding: 12px 14px;
+      min-height: 48px;
+    }
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .hint {
+      min-height: 1.3em;
+      margin: 8px 0 0;
+      color: var(--danger);
+      font-size: 1.05rem;
     }
     button {
-      background: linear-gradient(135deg, var(--deep-red), #6b152e);
-      color: white;
+      font-family: Cinzel, Palatino, serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1a120c;
+      background: var(--accent);
       border: none;
+      border-radius: 8px;
+      min-height: 48px;
+      padding: 0 18px;
       cursor: pointer;
-      font-weight: 600;
-      letter-spacing: 1px;
-      transition: transform 0.2s, box-shadow 0.2s;
-      margin-top: 1rem;
     }
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(139,30,63,0.4);
-    }
-    #message {
-      margin-top: 2rem;
-      font-size: 1.25rem;
-      line-height: 1.7;
-      display: none;
-      animation: fadeIn 0.8s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .options { margin-top: 1rem; display: none; }
-    .options button {
-      max-width: 180px;
-      margin: 0.4rem;
-      display: inline-block;
-      width: auto;
+    button:hover { filter: brightness(1.06); }
+    button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    button.ghost {
+      color: var(--accent);
       background: transparent;
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
+      border: 1px solid var(--line-dim);
     }
-    .options button:hover { background: rgba(201,162,39,0.15); }
-    .snowflake {
+    #enter { width: 100%; margin-top: 8px; }
+    .choices { margin-top: 8px; }
+    .choices p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 1.15rem;
+      text-align: center;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .choice-row button {
+      flex: 1 1 140px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--line-dim);
+    }
+    .choice-row button:hover { border-color: var(--accent); color: var(--accent); }
+    .letter { text-align: center; }
+    .kicker {
+      font-family: Cinzel, Palatino, serif;
+      letter-spacing: 0.28em;
+      font-size: 11px;
+      color: var(--accent);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+    .letter h2 {
+      font-family: Cinzel, Palatino, serif;
+      font-weight: 500;
+      font-size: clamp(1.45rem, 4.5vw, 2rem);
+      margin: 0 0 14px;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+    .letter p {
+      margin: 0 auto 12px;
+      max-width: 38ch;
+      font-size: 1.28rem;
+      line-height: 1.5;
+    }
+    .letter em { color: var(--accent); font-style: italic; }
+    .band {
+      display: none;
+      height: 8px;
+      width: 72px;
+      margin: 0 auto 16px;
+      background: linear-gradient(#f2c31a 0 33%, #0033a0 33% 66%, #cf142b 66% 100%);
+    }
+    .arch[data-tone="tapia"] .band { display: block; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .actions button { flex: 1 1 160px; }
+    .stylobate {
+      height: 14px;
+      margin-top: 0;
+      background: linear-gradient(#4a382c, #1a120c);
+      border: 1px solid var(--line-dim);
+      border-top: none;
+    }
+    .snow {
       position: fixed;
-      color: rgba(255,255,255,0.7);
-      font-size: 1rem;
-      animation: fall linear infinite;
-      z-index: 0;
+      inset: 0;
       pointer-events: none;
+      background-image:
+        radial-gradient(1.4px 1.4px at 8% 18%, rgba(255,255,255,.7) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 22% 72%, rgba(255,255,255,.45) 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 40% 36%, rgba(255,255,255,.55) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 63% 14%, rgba(255,255,255,.6) 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 78% 58%, rgba(255,255,255,.4) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 90% 28%, rgba(255,255,255,.65) 50%, transparent 52%);
+      animation: fall 16s linear infinite;
     }
     @keyframes fall {
-      to { transform: translateY(110vh) rotate(360deg); }
+      from { transform: translateY(-8%); }
+      to { transform: translateY(8%); }
     }
-    .flag-accent {
-      display: inline-block;
-      width: 18px;
-      height: 12px;
-      background: linear-gradient(to bottom, #ffcc00 33%, #0033a0 33% 66%, #cf142b 66%);
-      margin: 0 4px;
-      vertical-align: middle;
-      border-radius: 1px;
+    @media (max-width: 560px) {
+      .bay { grid-template-columns: 14px minmax(0, 1fr) 14px; }
+      .column::before, .column::after { left: -2px; right: -2px; }
+      .arch { padding: 22px 16px 18px; }
+      .frieze { letter-spacing: 0.18em; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow { animation: none; }
+      button { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="arch">
-    <h1>✦ Feliz Navidad ✦</h1>
-    <p class="subtitle">Un saludo personalizado, con un toque de arquitectura renacentista</p>
-    
-    <div id="input-section">
-      <label for="apellido">Escribe tu apellido</label>
-      <input type="text" id="apellido" placeholder="Ej: Tapia, Solórzano, Nieto..." autocomplete="off">
-      <button onclick="checkApellido()">Continuar</button>
-    </div>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="world">
+    <main class="loggia">
+      <svg class="tympanum" viewBox="0 0 420 78" aria-hidden="true">
+        <polygon points="210,6 412,74 8,74" fill="none" stroke="#c6a15a" stroke-width="1.5"/>
+        <polygon points="210,22 392,72 28,72" fill="#241910" stroke="#8c7340" stroke-width="1"/>
+        <polygon points="210,36 216,50 231,50 219,58 223,72 210,64 197,72 201,58 189,50 204,50" fill="#c6a15a"/>
+      </svg>
+      <div class="entablature">
+        <p class="frieze" id="frieze">PAX · NATALIS · LUX</p>
+      </div>
+      <div class="bay">
+        <div class="column" aria-hidden="true"></div>
+        <section class="arch" id="arch" data-tone="gold">
+          <h1>Feliz Navidad</h1>
+          <p class="lede" id="lede">Escribe tu apellido. El arco abre un saludo distinto.</p>
 
-    <div id="options-section" class="options"></div>
-    <div id="message"></div>
+          <form id="gate">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" name="apellido" autocomplete="family-name" placeholder="Tapia, Solórzano, Nieto…" enterkeyhint="go">
+            <p class="hint" id="hint" role="status"></p>
+            <button id="enter" type="submit">Entrar</button>
+          </form>
+
+          <div class="choices" id="choices" hidden>
+            <p id="choice-label">Elige tu nombre</p>
+            <div class="choice-row" id="choice-row"></div>
+          </div>
+
+          <article class="letter" id="letter" hidden>
+            <div class="band" aria-hidden="true"></div>
+            <p class="kicker" id="kicker"></p>
+            <h2 id="who"></h2>
+            <div id="prose"></div>
+          </article>
+
+          <div class="actions" id="actions" hidden>
+            <button class="ghost" type="button" id="again">Otro apellido</button>
+            <button class="ghost" type="button" id="share">Copiar enlace</button>
+          </div>
+        </section>
+        <div class="column" aria-hidden="true"></div>
+      </div>
+      <div class="stylobate" aria-hidden="true"></div>
+    </main>
   </div>
-
   <script>
-    function normalize(str) {
-      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    var FAMILIES = {
+      solorzano: ["Stefany", "Valeria", "Wilmer"],
+      nieto: ["Carlos", "Guillermo", "Isaías", "Rebe", "Karly", "Lucas"]
+    };
+
+    function norm(value) {
+      return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
-    function createSnow() {
-      for (let i = 0; i < 25; i++) {
-        const s = document.createElement('div');
-        s.className = 'snowflake';
-        s.innerHTML = '❄';
-        s.style.left = Math.random() * 100 + 'vw';
-        s.style.animationDuration = (Math.random() * 8 + 6) + 's';
-        s.style.animationDelay = Math.random() * 5 + 's';
-        s.style.opacity = Math.random() * 0.6 + 0.3;
-        document.body.appendChild(s);
-      }
-    }
-    createSnow();
-
-    function checkApellido() {
-      const input = document.getElementById('apellido').value;
-      const ap = normalize(input);
-      const optionsDiv = document.getElementById('options-section');
-      const msg = document.getElementById('message');
-      optionsDiv.innerHTML = '';
-      optionsDiv.style.display = 'none';
-      msg.style.display = 'none';
-
-      if (!ap) return;
-
-      if (ap.includes('tapia')) {
-        showMessage(`<span class="flag-accent"></span> <strong>${input}</strong>, esta Navidad me lleva de vuelta a Venezuela.<br><br>
-        Extraño las hallacas, el olor a asado, las gaitas sonando en diciembre y esa alegría que solo se siente allá. 
-        Que esta Navidad te traiga un poquito de ese hogar, donde quiera que estés. Feliz Navidad. <span class="flag-accent"></span>`);
-      }
-      else if (ap.includes('solorzano')) {
-        showOptions(['Stefany', 'Valeria', 'Wilmer'], (name) => {
-          if (normalize(name) === 'wilmer') {
-            showMessage(`Wilmer, feliz Navidad desde FoundationVNE.<br><br>
-            Que este año siga creciendo ese proyecto que tanto significa. Orgullo de ver cómo se construye algo bueno. ¡Felices fiestas!`);
-          } else if (normalize(name) === 'valeria') {
-            showMessage(`Valeria, relájate un poco esta Navidad… <em>ponte a estudiar mocosa</em>.<br><br>
-            Pero en serio, que descanses, disfrutes y vuelvas con más fuerza. Feliz Navidad.`);
-          } else if (normalize(name) === 'stefany') {
-            showMessage(`Stefany, mi ex… pero con todo el cariño del mundo.<br><br>
-            Te deseo una Navidad dulce, llena de paz y de todo lo bueno que mereces. Siempre te recordaré con ternura. Feliz Navidad.`);
-          }
-        });
-      }
-      else if (ap.includes('guilbaud')) {
-        showMessage(`Guilbaud, amigo.<br><br>
-        Un saludo sobrio y sincero: que esta Navidad te encuentre bien, en paz y rodeado de lo que importa. Felices fiestas.`);
-      }
-      else if (ap.includes('nieto')) {
-        showOptions(['Carlos', 'Guillermo', 'Isaías', 'Rebe', 'Karly', 'Lucas'], (name) => {
-          const n = normalize(name);
-          if (n === 'carlos' || n === 'guillermo' || n === 'isaias') {
-            showMessage(`${name}, un saludo sobrio y de respeto.<br><br>
-            Hermanos de Rebe (o el papá de todos), que esta Navidad sea tranquila y llena de buenas noticias. Felices fiestas.`);
-          } else if (n === 'rebe') {
-            showMessage(`Rebe, una dedicación especial.<br><br>
-            Que te vaya súper bien. Van 2 de 5 años… y ojalá los que vienen sean aún mejores. Te deseo lo mejor siempre. Feliz Navidad.`);
-          } else if (n === 'karly') {
-            showMessage(`Karly, te deseo mucha suerte.<br><br>
-            Y por favor, que no te metas al Artes y Oficios. Feliz Navidad y que el año nuevo te traiga lo mejor.`);
-          } else if (n === 'lucas') {
-            showMessage(`Lucas… me sorprende que veas esto, pero felices fiestas peque.<br><br>
-            Que disfrutes estas fechas. Un abrazo.`);
-          }
-        });
-      }
-      else if (ap.includes('valencia')) {
-        showMessage(`Valencia:<br><br>
-        La entiendo un poco, y sé por qué no me quiero, pero no soy tan mala persona. Date el tiempo de conocer a los demás. Y así.<br><br>
-        Feliz Navidad.`);
-      }
-      else if (ap.includes('torres')) {
-        showMessage(`Torres,<br><br>
-        <strong>Merry Christmas.</strong><br><br>
-        Fin. Con un toque de arquitectura renacentista, como este saludo. Que la Navidad te traiga armonía y belleza. ✦`);
-      }
-      else {
-        showMessage(`Hola ${input || 'amigo/a'},<br><br>
-        Que esta Navidad te traiga paz, alegría y todo lo bueno. Un saludo desde el corazón. ¡Feliz Navidad! ✦`);
-      }
+    function hostWindow() {
+      try {
+        if (window.parent && window.parent !== window) return window.parent;
+      } catch (err) {}
+      return window;
     }
 
-    function showOptions(names, callback) {
-      const div = document.getElementById('options-section');
-      div.style.display = 'block';
-      div.innerHTML = '<p style="margin-bottom:0.8rem; color:#d4c5a9;">Elige tu nombre:</p>';
-      names.forEach(name => {
-        const btn = document.createElement('button');
+    function currentSearch() {
+      return new URL(hostWindow().location.href).searchParams;
+    }
+
+    function writeSearch(params) {
+      var target = hostWindow();
+      var url = new URL(target.location.href);
+      url.search = params.toString();
+      target.history.replaceState({}, "", url);
+    }
+
+    function familyOf(ap) {
+      if (ap.indexOf("solorzano") !== -1) return "solorzano";
+      if (ap.indexOf("nieto") !== -1) return "nieto";
+      return "";
+    }
+
+    function directKey(ap) {
+      if (ap.indexOf("tapia") !== -1) return "tapia";
+      if (ap.indexOf("guilbaud") !== -1) return "guilbaud";
+      if (ap.indexOf("valencia") !== -1) return "valencia";
+      if (ap.indexOf("torres") !== -1) return "torres";
+      return "";
+    }
+
+    function letterFor(key, name, typed) {
+      var who = name || typed || "amigo";
+      if (key === "tapia") {
+        return {
+          tone: "tapia",
+          kicker: "Venezuela",
+          title: typed || "Tapia",
+          html: "<p>Esta Navidad huele a hallaca, a gaita y a diciembre allá.</p><p>Que te alcance un poco de esa casa, estés donde estés.</p>"
+        };
+      }
+      if (key === "wilmer") {
+        return {
+          tone: "grove",
+          kicker: "FoundationVNE",
+          title: "Wilmer",
+          html: "<p>Feliz Navidad desde FoundationVNE.</p><p>Que este año siga creciendo lo que están construyendo. Se nota el cuidado.</p>"
+        };
+      }
+      if (key === "valeria") {
+        return {
+          tone: "study",
+          kicker: "Solórzano",
+          title: "Valeria",
+          html: "<p>Relájate un poco esta Navidad.</p><p><em>Ponte a estudiar, mocosa.</em></p><p>En serio: descansa y vuelve con más fuerza.</p>"
+        };
+      }
+      if (key === "stefany") {
+        return {
+          tone: "rose",
+          kicker: "Con cariño",
+          title: "Stefany",
+          html: "<p>Algo más dulce, porque fuiste mi ex y aun así te deseo lo mejor.</p><p>Una Navidad en paz, y todo lo bueno que mereces.</p>"
+        };
+      }
+      if (key === "guilbaud") {
+        return {
+          tone: "ink",
+          kicker: "De amigo",
+          title: "Guilbaud",
+          html: "<p>Un saludo sobrio. Que la noche te encuentre bien, en paz y con los tuyos.</p>"
+        };
+      }
+      if (key === "carlos") {
+        return {
+          tone: "ink",
+          kicker: "Nieto",
+          title: "Carlos",
+          html: "<p>El papá de todos. Sobrio, como corresponde: una Navidad tranquila y de buenas noticias.</p>"
+        };
+      }
+      if (key === "guillermo" || key === "isaias") {
+        return {
+          tone: "ink",
+          kicker: "Hermano de Rebe",
+          title: who,
+          html: "<p>Un saludo sobrio. Paz, salud y una mesa quieta. Felices fiestas.</p>"
+        };
+      }
+      if (key === "rebe") {
+        return {
+          tone: "warm",
+          kicker: "Para Rebe",
+          title: "Rebe",
+          html: "<p>Que te vaya súper bien.</p><p>Van 2 de 5 años, y ojalá los que siguen sean todavía mejores.</p>"
+        };
+      }
+      if (key === "karly") {
+        return {
+          tone: "grove",
+          kicker: "Suerte",
+          title: "Karly",
+          html: "<p>Te deseo mucha suerte.</p><p>Y que no te metas al Artes y Oficios.</p>"
+        };
+      }
+      if (key === "lucas") {
+        return {
+          tone: "study",
+          kicker: "Nieto",
+          title: "Lucas",
+          html: "<p>Me sorprende que veas esto, pero felices fiestas peque.</p>"
+        };
+      }
+      if (key === "valencia") {
+        return {
+          tone: "ink",
+          kicker: "Valencia",
+          title: "Valencia",
+          html: "<p>La entiendo un poco, y sé por qué no me quiero, pero no soy tan mala persona. Date el tiempo de conocer a los demás. Y así.</p>"
+        };
+      }
+      if (key === "torres") {
+        return {
+          tone: "marble",
+          kicker: "Torres",
+          title: "Merry Christmas",
+          html: "<p>Fin.</p>",
+          frieze: "MERRY · CHRISTMAS · FIN"
+        };
+      }
+      return {
+        tone: "gold",
+        kicker: "Navidad",
+        title: typed || "Hola",
+        html: "<p>Que esta noche te deje quietud y algo bueno que contar. Feliz Navidad.</p>"
+      };
+    }
+
+    var gate = document.getElementById("gate");
+    var hint = document.getElementById("hint");
+    var input = document.getElementById("apellido");
+    var choices = document.getElementById("choices");
+    var choiceRow = document.getElementById("choice-row");
+    var choiceLabel = document.getElementById("choice-label");
+    var letter = document.getElementById("letter");
+    var actions = document.getElementById("actions");
+    var arch = document.getElementById("arch");
+    var lede = document.getElementById("lede");
+    var frieze = document.getElementById("frieze");
+    var shareBtn = document.getElementById("share");
+    var pendingFamily = "";
+    var pendingTyped = "";
+
+    function resetView() {
+      gate.hidden = false;
+      choices.hidden = true;
+      letter.hidden = true;
+      actions.hidden = true;
+      lede.hidden = false;
+      hint.textContent = "";
+      arch.dataset.tone = "gold";
+      frieze.textContent = "PAX · NATALIS · LUX";
+      choiceRow.innerHTML = "";
+    }
+
+    function showLetter(data) {
+      gate.hidden = true;
+      choices.hidden = true;
+      lede.hidden = true;
+      letter.hidden = false;
+      actions.hidden = false;
+      arch.dataset.tone = data.tone;
+      frieze.textContent = data.frieze || "PAX · NATALIS · LUX";
+      document.getElementById("kicker").textContent = data.kicker;
+      document.getElementById("who").textContent = data.title;
+      document.getElementById("prose").innerHTML = data.html;
+      shareBtn.textContent = "Copiar enlace";
+    }
+
+    function showChoices(family, typed) {
+      pendingFamily = family;
+      pendingTyped = typed;
+      var names = FAMILIES[family];
+      gate.hidden = true;
+      letter.hidden = true;
+      actions.hidden = false;
+      lede.hidden = true;
+      choices.hidden = false;
+      choiceLabel.textContent = typed + ", elige tu nombre";
+      choiceRow.innerHTML = "";
+      names.forEach(function (name) {
+        var btn = document.createElement("button");
+        btn.type = "button";
         btn.textContent = name;
-        btn.onclick = () => callback(name);
-        div.appendChild(btn);
+        btn.addEventListener("click", function () {
+          openName(family, name, typed);
+        });
+        choiceRow.appendChild(btn);
       });
     }
 
-    function showMessage(html) {
-      const msg = document.getElementById('message');
-      msg.innerHTML = html;
-      msg.style.display = 'block';
-      document.getElementById('input-section').style.display = 'none';
-      document.getElementById('options-section').style.display = 'none';
+    function openName(family, name, typed) {
+      var key = norm(name);
+      var data = letterFor(key, name, typed);
+      showLetter(data);
+      var params = new URLSearchParams();
+      params.set("a", family);
+      params.set("n", key);
+      writeSearch(params);
     }
 
-    document.getElementById('apellido').addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') checkApellido();
+    function openApellido(raw) {
+      var typed = String(raw || "").trim();
+      var ap = norm(typed);
+      if (!ap) {
+        hint.textContent = "Escribe un apellido.";
+        input.focus();
+        return;
+      }
+      hint.textContent = "";
+      var direct = directKey(ap);
+      if (direct) {
+        showLetter(letterFor(direct, "", typed));
+        var params = new URLSearchParams();
+        params.set("a", direct);
+        writeSearch(params);
+        return;
+      }
+      var family = familyOf(ap);
+      if (family) {
+        showChoices(family, typed);
+        var familyParams = new URLSearchParams();
+        familyParams.set("a", family);
+        writeSearch(familyParams);
+        return;
+      }
+      showLetter(letterFor("otro", "", typed));
+      var other = new URLSearchParams();
+      other.set("a", typed);
+      writeSearch(other);
+    }
+
+    gate.addEventListener("submit", function (event) {
+      event.preventDefault();
+      openApellido(input.value);
     });
+
+    document.getElementById("again").addEventListener("click", function () {
+      writeSearch(new URLSearchParams());
+      resetView();
+      input.value = "";
+      input.focus();
+    });
+
+    shareBtn.addEventListener("click", function () {
+      var url = hostWindow().location.href;
+      var done = function () { shareBtn.textContent = "Enlace copiado"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () {
+          shareBtn.textContent = "Copia la barra del navegador";
+        });
+      } else {
+        shareBtn.textContent = "Copia la barra del navegador";
+      }
+    });
+
+    var params = currentSearch();
+    var a = params.get("a") || "";
+    var n = params.get("n") || "";
+    if (a) {
+      var ap = norm(a);
+      var direct = directKey(ap);
+      if (direct) {
+        input.value = a;
+        showLetter(letterFor(direct, "", a));
+      } else if (FAMILIES[ap]) {
+        input.value = a;
+        if (n) {
+          var match = FAMILIES[ap].filter(function (name) { return norm(name) === norm(n); })[0];
+          if (match) openName(ap, match, a);
+          else showChoices(ap, a);
+        } else {
+          showChoices(ap, a.charAt(0).toUpperCase() + a.slice(1));
+        }
+      } else {
+        input.value = a;
+        showLetter(letterFor("otro", "", a));
+      }
+    }
   </script>
 </body>
 </html>
